@@ -1,0 +1,6 @@
+import { motion } from 'framer-motion'
+import { Github, Linkedin, Mail } from 'lucide-react'
+import { profile as p } from '../data'
+export const Section = ({id,title,children}) => <motion.section id={id} className="portfolio-section scroll-mt-20 pt-16" initial={{opacity:0,y:36,clipPath:'inset(8% 0 18% 0)',filter:'blur(8px)'}} whileInView={{opacity:1,y:0,clipPath:'inset(0 0 0 0)',filter:'blur(0px)'}} transition={{duration:.85,ease:[.16,1,.3,1]}} viewport={{once:true,amount:.12}}>{title && <motion.h2 initial={{opacity:0,x:24}} whileInView={{opacity:1,x:0}} transition={{duration:.65,delay:.12}} viewport={{once:true}} className="section-title mb-6 text-right text-3xl sm:text-4xl tracking-tight">{title}</motion.h2>}{children}</motion.section>
+export const Photo = ({src,alt,className}) => <img src={`/images/${src}`} alt={alt} loading="lazy" className={`object-cover bg-card2 ${className}`} onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src='/images/background.svg'}} />
+export const Socials = () => <div className="flex justify-center gap-4 text-muted">{[[p.github,Github,'GitHub'],[p.linkedin,Linkedin,'LinkedIn'],[p.email&&`mailto:${p.email}`,Mail,'Email']].map(([url,Icon,label])=><a key={label} href={url||'#contact'} aria-label={label} className="hover:text-cyan"><Icon size={18}/></a>)}</div>
